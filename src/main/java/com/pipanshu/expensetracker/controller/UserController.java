@@ -1,7 +1,7 @@
-package com.pipanshu.expense_tracker.controller;
+package com.pipanshu.expensetracker.controller;
 
-import com.pipanshu.expense_tracker.model.User;
-import com.pipanshu.expense_tracker.service.UserService;
+import com.pipanshu.expensetracker.model.User;
+import com.pipanshu.expensetracker.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

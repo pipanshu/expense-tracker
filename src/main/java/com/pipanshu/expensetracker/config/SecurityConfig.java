@@ -1,4 +1,4 @@
-package com.pipanshu.expense_tracker.config;
+package com.pipanshu.expensetracker.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +15,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/users/register").permitAll()
+                        .requestMatchers("/api/users/register","/api/expenses/**").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();

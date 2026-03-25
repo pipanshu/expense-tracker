@@ -1,4 +1,4 @@
-package com.pipanshu.expense_tracker;
+package com.pipanshu.expensetracker;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

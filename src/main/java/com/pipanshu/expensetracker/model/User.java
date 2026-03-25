@@ -1,4 +1,4 @@
-package com.pipanshu.expense_tracker.model;
+package com.pipanshu.expensetracker.model;
 
 import jakarta.persistence.*;
 import lombok.Data;

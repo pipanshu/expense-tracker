@@ -1,6 +1,6 @@
-package com.pipanshu.expense_tracker.repository;
+package com.pipanshu.expensetracker.repository;
 
-import com.pipanshu.expense_tracker.model.User;
+import com.pipanshu.expensetracker.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
