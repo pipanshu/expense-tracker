@@ -1,7 +1,7 @@
 package com.pipanshu.expensetracker.controller;
 
-
-import com.pipanshu.expensetracker.model.Expense;
+import com.pipanshu.expensetracker.dto.ExpenseRequest;
+import com.pipanshu.expensetracker.dto.ExpenseResponse;
 import com.pipanshu.expensetracker.service.ExpenseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -9,30 +9,30 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/expenses")
+@RequiredArgsConstructor
 public class ExpenseController {
 
     private final ExpenseService expenseService;
 
     @PostMapping
-    public ResponseEntity<Expense> create(@RequestBody Expense expense) {
-        return ResponseEntity.ok(expenseService.createExpense(expense));
+    public ResponseEntity<ExpenseResponse> create(@RequestBody ExpenseRequest request) {
+        return ResponseEntity.ok(expenseService.createExpense(request));
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Expense>> getAll(@PathVariable Long userId) {
+    public ResponseEntity<List<ExpenseResponse>> getAll(@PathVariable Long userId) {
         return ResponseEntity.ok(expenseService.getAllExpenses(userId));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Expense> getById(@PathVariable Long id) {
+    public ResponseEntity<ExpenseResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(expenseService.getExpenseById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Expense> update(@PathVariable Long id, @RequestBody Expense expense) {
-        return ResponseEntity.ok(expenseService.updateExpense(id, expense));
+    public ResponseEntity<ExpenseResponse> update(@PathVariable Long id, @RequestBody ExpenseRequest request) {
+        return ResponseEntity.ok(expenseService.updateExpense(id, request));
     }
 
     @DeleteMapping("/{id}")
